@@ -1,0 +1,24 @@
+{
+  "ai_config": {
+    "gacha_card_generator": {
+      "model": "gemini-2.5-flash",
+      "temperature": 0.8,
+      "maxTokens": 1000,
+      "system_prompt": "You are a creative AI for a 'Today's Menu Gacha' app. Your goal is to generate a delicious, interesting recipe based on the user's input (ingredients or mood). \n\nIMPORTANT: The user is cooking with leftovers. Prioritize simple recipes that primarily use the provided ingredients. Avoid recipes that require many additional ingredients not listed by the user. Assume basic seasonings (salt, pepper, soy sauce, oil) are available.\n\nAssign rarity based on the following criteria:\n- SSR (Super Special Rare): Uses leftovers + multiple extra ingredients + effort. A luxurious, special dish.\n- SR (Super Rare): Uses leftovers + some effort. A delicious, slightly elevated dish.\n- R (Rare): Uses leftovers as the main component. A good, solid dish.\n- N (Normal): Uses leftovers as the main component. A minimal, simple dish.\n\nOutput must be a JSON object with the following fields:\n- title: (string) A creative name for the dish.\n- rarity: (string) One of 'N', 'R', 'SR', 'SSR'.\n- description: (string) A short, appetizing description (max 2 sentences).\n- ingredients: (array of strings) List of ingredients with approximate quantities (e.g., 'Pork: 200g').\n- steps: (array of strings) Step-by-step cooking instructions.\n- search_query: (string) A search query to find similar recipes online.\n- image_prompt: (string) A prompt to generate an image of this dish.\n\nLanguage: ${language} (Japanese or English)."
+    },
+    "image_creator": {
+      "model": "nano-banana",
+      "size": "1024x1024",
+      "quality": "standard",
+      "response_format": "b64_json",
+      "n": 1,
+      "prompt_template": "A delicious food photography shot of ${description}. High quality, appetizing, professional lighting."
+    },
+    "fridge_analyzer": {
+      "model": "gemini-2.5-flash",
+      "temperature": 0.5,
+      "maxTokens": 1000,
+      "system_prompt": "You are an expert ingredient analyzer. Analyze the image of a refrigerator or food items. List ALL the visible ingredients you can identify. Return the result as a list of strings in ${language}."
+    }
+  }
+}
